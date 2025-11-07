@@ -1,0 +1,11 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <fieldset>
+        <legend class="sr-only">{{ schema?.title }}</legend>
+
+        @for (control of schema?.controls; track control.name) {
+        <app-dynamic-control [controlSchema]="control" [control]="form.get(control.name)!" />
+        }
+    </fieldset>
+
+    <button type="submit" [disabled]="form.invalid">Submit</button>
+</form>

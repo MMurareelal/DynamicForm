@@ -1,0 +1,152 @@
+/*
+        This uses modern CSS features like :host, CSS variables,
+        and :has() for a clean, encapsulated, and accessible setup.
+      */
+:host {
+    display: block;
+    --field-border-color: #ccc;
+    --field-border-focus: #005a9c;
+    --field-error-color: #d93025;
+    --field-error-bg: #fdf6f6;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+}
+
+/* Special layout for checkboxes */
+.form-field-checkbox {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.form-field-checkbox label {
+    margin-left: 0.5rem;
+}
+
+/* Shared styles for form inputs */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='date'],
+textarea,
+select {
+    padding: 0.75rem;
+    border: 1px solid var(--field-border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-top: 0.25rem;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--field-border-focus);
+    box-shadow: 0 0 0 2px var(--field-border-focus);
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+}
+
+.required-marker {
+    color: var(--field-error-color);
+    margin-left: 0.25rem;
+}
+
+/* Radio group layout */
+.radio-group {
+    border: none;
+    padding: 0;
+    margin: 0.25rem 0 0 0;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.radio-option label {
+    font-weight: normal;
+    margin-left: 0.5rem;
+}
+
+/* Invalid state styling */
+.form-field-invalid {
+    /*
+          The :has() selector is a modern, powerful way to style
+          the container based on the state of its children.
+        */
+}
+
+.form-field-invalid:has(input:not([type='radio']):not([type='checkbox']),
+    textarea,
+    select) {
+    --field-border-color: var(--field-error-color);
+}
+
+.form-field-invalid input,
+.form-field-invalid textarea,
+.form-field-invalid select {
+    border-color: var(--field-error-color);
+    background-color: var(--field-error-bg);
+}
+
+.form-field-invalid label {
+    color: var(--field-error-color);
+}
+
+.error-message {
+    color: var(--field-error-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* Utility class for screen-reader-only elements */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Add this to your existing styles */
+
+input[type='text']:disabled,
+input[type='email']:disabled,
+input[type='password']:disabled,
+input[type='date']:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #eeeeee; /* A common light gray background */
+  color: #999999;         /* Faded text color */
+  cursor: not-allowed;   /* Show the "not-allowed" cursor */
+  border-color: #dddddd;     /* Lighter border */
+}
+
+/* You might also want to style the disabled state for radio/checkboxes */
+.radio-option input[type='radio']:disabled + label,
+.checkbox-option input[type='checkbox']:disabled + label {
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.is-disabled {
+  background-color: #eeeeee;
+  color: #999999;
+  cursor: not-allowed;
+  border-color: #dddddd;
+}

@@ -1,0 +1,12 @@
+<div>
+  <h1>
+    {{schema.title}}
+  </h1>
+  <app-dynamic-form [schema]="schema" (formSubmit)="showFormOutput($event)"></app-dynamic-form>
+</div>
+<div>
+  <h1>
+    {{schema2.title}}
+  </h1>
+  <app-dynamic-form [schema]="schema2" (formSubmit)="showFormOutput($event)"></app-dynamic-form>
+</div>

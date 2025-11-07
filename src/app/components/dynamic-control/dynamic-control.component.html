@@ -1,0 +1,92 @@
+<div class="form-field" [class.form-field-invalid]="isInvalid"
+    [class.form-field-checkbox]="controlSchema.type === 'checkbox' || controlSchema.type === 'multiselect'">
+    @if (controlSchema.type !== 'checkbox' && controlSchema.type !== 'multiselect') {
+    <label [for]="id" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden" >
+        {{ controlSchema.label }}
+        @if (controlSchema.validators?.required) {
+        <span aria-hidden="true" class="required-marker">*</span>
+        }
+    </label>
+    }
+
+    @switch (controlSchema.type) {
+    @case ('text') {
+    <input type="text" [id]="id" [formControl]="formControl!" [placeholder]="controlSchema.placeholder || ''"
+        [attr.aria-describedby]="describedById" [attr.aria-invalid]="isInvalid" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden" [readOnly]="controlSchema.readonly"/>
+    }
+    @case ('email') {
+    <input type="email" [id]="id" [formControl]="formControl!" [placeholder]="controlSchema.placeholder || ''"
+        [attr.aria-describedby]="describedById" [attr.aria-invalid]="isInvalid" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden" [readOnly]="controlSchema.readonly"/>
+    }
+    @case ('password') {
+    <input type="password" [id]="id" [formControl]="formControl!" [placeholder]="controlSchema.placeholder || ''"
+        [attr.aria-describedby]="describedById" [attr.aria-invalid]="isInvalid" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden" [readOnly]="controlSchema.readonly"/>
+    }
+    @case ('date') {
+    <input type="date" [id]="id" [formControl]="formControl!" [attr.aria-describedby]="describedById"
+        [attr.aria-invalid]="isInvalid" [class.is-disabled]="formControl!.disabled" [readOnly]="controlSchema.readonly"/>
+    }
+    @case ('textarea') {
+    <textarea [id]="id" [formControl]="formControl!" [placeholder]="controlSchema.placeholder || ''"
+        [attr.aria-describedby]="describedById" [attr.aria-invalid]="isInvalid" rows="4" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden" [readOnly]="controlSchema.readonly"></textarea>
+    }
+    @case ('dropdown') {
+    <select [id]="id" [formControl]="formControl!" [attr.aria-describedby]="describedById"
+        [attr.aria-invalid]="isInvalid" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden"
+        [multiple]="controlSchema.multiselect">
+        @for (option of controlSchema.options; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+        }
+    </select>
+    }
+    @case ('radio') {
+    <fieldset class="radio-group" [attr.aria-describedby]="describedById" [class.is-disabled]="formControl!.disabled" [hidden]="controlSchema.hidden">
+        <legend class="sr-only">{{ controlSchema.label }}</legend>
+        @for (option of controlSchema.options; track option) {
+        <div class="radio-option">
+            <input type="radio" [id]="id + '-' + option.value" [formControl]="formControl!" [value]="option.value"
+                [name]="controlSchema.name" />
+            <label [for]="id + '-' + option.label">{{ option.label }}</label>
+        </div>
+        }
+    </fieldset>
+    }
+    @case ('checkbox') {
+    <input type="checkbox" [id]="id" [formControl]="formControl!" [attr.aria-describedby]="describedById"
+        [attr.aria-invalid]="isInvalid" />
+    <label [for]="id">
+        {{ controlSchema.label }}
+        @if (controlSchema.validators?.requiredTrue) {
+        <span aria-hidden="true" class="required-marker">*</span>
+        }
+    </label>
+    }
+    @case ('multiselect') {
+    <fieldset class="multiselect-group" [attr.aria-describedby]="describedById">
+        <legend>
+            {{ controlSchema.label }}
+            @if (controlSchema.validators?.required) {
+            <span aria-hidden="true" class="required-marker">*</span>
+            }
+        </legend>
+        @if(formArray; as array) {
+        @for (option of controlSchema.options; track option; let i = $index) {
+        <div class="checkbox-option">
+            <input type="checkbox" 
+                   [id]="id + '-' + option.value"
+                   [formControl]="getControlAsFormControl(array.controls[i])"
+                   [attr.aria-invalid]="isInvalid">
+            <label [for]="id + '-' + option.label">{{ option.label }}</label>
+        </div>
+        }
+        }
+    </fieldset>
+    }
+    }
+
+    @if (errorMessage; as msg) {
+    <div [id]="errorId" class="error-message" role="alert" [hidden]="controlSchema.hidden">
+        {{ msg }}
+    </div>
+    }
+</div>
